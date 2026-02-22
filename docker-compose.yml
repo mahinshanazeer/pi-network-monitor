@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: pi-monitor-backend
+    network_mode: host
+    restart: always
+    cap_add:
+      - NET_ADMIN
+      - NET_BIND_SERVICE
+    environment:
+      - DATABASE_URL=sqlite:///./app/pi_monitor.db
+
+  frontend:
+    build: ./frontend
+    container_name: pi-monitor-frontend
+    ports:
+      - "8080:80"
+    restart: always
+    depends_on:
+      - backend
+
+networks:
+  default:
+    name: pi_monitor_network
